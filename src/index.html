@@ -7,8 +7,23 @@
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
-    <!-- Розмітку додавай тут за технічним завданням -->
+    <form class="form" id="form">
+      <input 
+      class="form-input"
+      type="text" 
+      name="query"
+      placeholder="Search images..."
+      required
+            />
+      <button class="form-btn" type="submit">Search</button>
+    
+  </form>
+  <div class="loader"></div>
+    <ul class="gallery"></ul>
+    <button class="load-btn is-hidden">Load more</button>
 
     <script type="module" src="./main.js"></script>
   </body>
 </html>
+
+
