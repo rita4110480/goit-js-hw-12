@@ -28,8 +28,7 @@ form.addEventListener('submit', onSearch
 
 
 async function onSearch(event) {
-    console.log('onSearch working');
-    event.preventeDefault();
+       event.preventDefault();
     
     query = event.currentTarget.elements.query.value.trim();
     
@@ -58,6 +57,10 @@ async function onSearch(event) {
         
         if (page * perPage < data.totalHits) {
             showLoadMoreBtn();
+        } else {
+            iziToast.info({
+                message: "We're sorry, but you've reached the end of search results.",
+            });
         }
     }
     catch (error) {
@@ -67,6 +70,7 @@ async function onSearch(event) {
         });
     } finally {
         hideLoader();
+        loadMoreBtn.disabled = false;
     }
 }
 
@@ -77,7 +81,7 @@ async function onLoadMore() {
 
     try {
         showLoader();
-        loadMoreBtn.disabled = true;
+        hideLoadMoreBtn();
 
         const data = await getImagesByQuery(query, nextPage);
         if (data.hits.length === 0) {

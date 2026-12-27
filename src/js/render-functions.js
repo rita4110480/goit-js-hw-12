@@ -14,7 +14,7 @@ export const createGallery = images => {
     .map(
       image => `
     <li class="gallery-item">
-    <a class="gallery-link" href="${image.largeImageURL}" data-description="${image.tag}"><img src="${image.webformatURL}" alt="${image.tags}">
+    <a class="gallery-link" href="${image.largeImageURL}" data-description="${image.tags}"><img src="${image.webformatURL}" alt="${image.tags}">
     </a>
     <div class="info">
   <div class="info-item">
